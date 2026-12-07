@@ -48,6 +48,9 @@ $env:PYTHONIOENCODING = 'utf-8'
 $Root = Split-Path -Parent $PSScriptRoot
 if (-not $OutDir) { $OutDir = Join-Path $Root 'docs\recepcio' }
 
+# pio busca platformio.ini al directori actual: no depenem d'on s'executi el script
+Set-Location $Root
+
 # ---------------------------------------------------------------- pio ------
 $Pio = (Get-Command pio -ErrorAction SilentlyContinue).Source
 if (-not $Pio) {
@@ -195,6 +198,8 @@ foreach ($t in $Tests) {
     $upload = (& $Pio run -e $t.Env -t upload 2>&1 | Out-String)
     if ($upload -notmatch 'SUCCESS' -or $LASTEXITCODE -ne 0) {
         Write-Host '    ERROR de compilacio o carrega' -ForegroundColor Red
+        $tail = ($upload -split "`n" | Where-Object { $_.Trim().Length -gt 0 } | Select-Object -Last 3) -join ' | '
+        Write-Host "    $tail" -ForegroundColor DarkRed
         $results += [pscustomobject]@{ Env = $t.Env; Name = $t.Name; Verdict = 'ERROR'; Detail = 'upload fallit'; Raw = $upload }
         $raws[$t.Env] = $upload
         continue
