@@ -24,17 +24,21 @@ estan marcades amb ⚠️.
 
 **Regla d'or:** les versions només es toquen entre semestres i només el professorat.
 
-### Maquinari real verificat
+### Maquinari real verificat (dues unitats del laboratori)
 
-| Element | Valor observat |
-|---|---|
-| Xip | `ESP32-D0WDQ6-V3` rev3, 2 nuclis, 240 MHz |
-| Flash / PSRAM | 4 MB / 3 MB reportats |
-| Pont USB-sèrie | **CH9102** (`VID 1A86:PID 55D4`) — **no** CP210x |
-| PMU | **AXP192**, `IC_TYPE(0x03) = 0x03` |
-| Ràdio | SX1276, `chip version = 0x12` |
-| OLED | present a `0x3C` |
-| GPS | present al maquinari, **silenciós** en aquesta unitat (vegeu §9) |
+| Element | Unitat A (`S/N 5435015429`) | Unitat B (`S/N 5874105931`) |
+|---|---|---|
+| Xip | `ESP32-D0WDQ6-V3` rev3 | `ESP32-D0WDQ6-V3` rev3 |
+| Flash / PSRAM | 4 MB / 3 MB | 4 MB / 3 MB |
+| Pont USB-sèrie | CH9102 (`1A86:55D4`) | CH9102 (`1A86:55D4`) |
+| PMU | **AXP192** (`IC_TYPE 0x03`) | **AXP2101** (`IC_TYPE 0x4A`) |
+| Ràdio | SX1276 `0x12` | SX1276 `0x12` |
+| OLED (`0x3C`) | present | **absent** |
+| GPS | ❌ silenciós (avariat) | ✅ operatiu |
+
+**Conclusió:** el lot és **mixt**. Ni la PMU ni l'OLED ni el GPS es poden
+assumir: cal detecció automàtica (ja implementada) i el test de recepció
+obligatori per a cada unitat.
 
 ---
 
@@ -231,20 +235,26 @@ repositori no contingui claus.
 
 ## 9. GPS: estat i protocol de recepció
 
-A la unitat validada:
+Resultats reals de les dues unitats:
 
-- Els rails estan correctes (`LDO2 = 3300 mV`, `LDO3 = 3300 mV`, `enable = 1`).
-- S'han provat **8 pins RX** (`34, 39, 36, 15, 13, 4, 25, 35`): **0 bytes**.
-- El GPIO34 es llegeix alt en flotant, amb pull-up i amb pull-down (els GPIO
-  34–39 de l'ESP32 no tenen pull-down intern real).
+| Comprovació | Unitat A (AXP192) | Unitat B (AXP2101) |
+|---|---|---|
+| Rails | `LDO2/LDO3 = 3300 mV`, `enable = 1` | `ALDO4` actiu |
+| Pins RX provats | 8 (`34, 39, 36, 15, 13, 4, 25, 35`) | 34 |
+| Bytes rebuts | **0** | ~103 B/s (NMEA) |
+| Veredicte | mòdul avariat | GPS correcte |
 
-Conclusió: **el mòdul no transmet**. No és un problema d'entorn: és de lot o
-d'unitat. Conseqüències:
+A la unitat A el GPIO34 es llegeix alt en flotant, amb pull-up i amb pull-down
+(els GPIO 34–39 de l'ESP32 no tenen pull-down intern real), cosa compatible
+amb una línia flotant o en repòs. Amb 8 pins provats i zero bytes, **era una
+avaria d'unitat**, no del model.
 
-- El GPS **no pot ser un requisit de hardware assumit**.
+Implicacions per al curs:
+
+- El GPS **no es pot assumir**: hi ha unitats amb el mòdul present i silenciós.
 - Cada placa nova passa pel **test de recepció** (`docs/recepcio-plaques.md`,
   `GPS_SWEEP 1` a `src/p04_gps/main.cpp`).
-- Si el lot sencer falla: mòdul GPS extern o treure el bloc del programa.
+- Una unitat amb `chars = 0` i rails correctes es **rebutja** (és el cas de la A).
 
 Recorda que el GPS s'alimenta de **LDO3 (AXP192) / ALDO4 (AXP2101)**: sense
 `boardPowerInit()` la UART rep zero bytes encara que els pins siguin correctes.

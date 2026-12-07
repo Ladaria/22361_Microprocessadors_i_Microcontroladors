@@ -33,8 +33,9 @@ RadioLib 7.8.1 · LMIC 6.1.0 en EU868 · partició `default.csv`.
 
 ## Abans de repartir plaques
 
-Executa `docs/recepcio-plaques.md`. **El GPS ha fallat en una unitat amb el
-mòdul present**: no donis per fet que funciona sense provar-ho.
+Executa `docs/recepcio-plaques.md`. **De dues unitats provades, una tenia el GPS
+avariat i l'altra anava bé; una era AXP192 i l'altra AXP2101, i només una tenia
+OLED.** El lot és mixt: no donis res per fet sense provar-ho.
 
 ## Estructura
 
