@@ -3,12 +3,33 @@
 Objectiu: detectar lots defectuosos **abans** que arribin a l'alumnat.
 Especialment crític amb el GPS: hi ha unitats amb el mòdul present i silenciós.
 
+## Automatització (recomanat)
+
+Tot el procés es fa amb un sol comandament:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\recepcio.ps1
+```
+
+Què fa:
+
+- Detecta el port automàticament (CH9102 o CP210x).
+- Compila i carrega les cinc pràctiques (`p01_xip` … `p05_lorawan`).
+- Captura la sèrie i valida els resultats.
+- Desa una fitxa a `docs/recepcio/AAAAMMDD-HHMM-<sèrie>.md`.
+- Retorna codi **0** si tot és correcte i **1** si alguna cosa falla (útil per a lots).
+
+Opcions: `-Port COM4`, `-Seconds 10`, `-NoLorawan`.
+
+> La carpeta `docs/recepcio/` és al `.gitignore`: les fitxes són registre
+> d'inventari, no codi del curs.
+
 ## Material
 
 - Placa T-Beam v1.2, cable USB de dades, antena LoRa connectada.
 - Entorn instal·lat (`pio` operatiu).
 
-## Procediment
+## Procediment manual
 
 ### 1. Identificació (P01)
 

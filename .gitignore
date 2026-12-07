@@ -4,6 +4,7 @@
 .vscode/launch.json
 .vscode/ipch/
 include/secrets.h
+docs/recepcio/
 *.bin
 *.elf
 *.map
