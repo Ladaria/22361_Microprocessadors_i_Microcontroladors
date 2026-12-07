@@ -20,7 +20,7 @@ estan marcades amb ⚠️.
 | `olikraus/U8g2` | **2.36.18** | OLED SSD1306 a `0x3C` |
 | `mcci-catena/MCCI LoRaWAN LMIC library` | **6.1.0** | LoRaWAN 1.0.3 classe A |
 
-**Regla d'or:** les versions són importants i sempre s'han de fer servir les indicades pel professorat en cada curs, ja quevnomés es modificaran entre semestres i només per part del professorat. No usar aquestes versions implica que **el codi es considerarà no presentat.**
+**Regla d'or:** les versions són importants i sempre s'han de fer servir les indicades pel professorat en cada curs, ja que només es modificaran entre semestres i només per part del professorat. No usar aquestes versions implica que **el codi es considerarà no presentat.**
 
 ---
 
