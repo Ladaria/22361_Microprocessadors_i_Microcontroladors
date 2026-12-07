@@ -115,19 +115,3 @@ S/N: ____________   IC_TYPE: 0x___   Xip: __________
 Flash: ___ MB       Ràdio: 0x12  Sí/No   GPS: OK / SILENCIÓS
 Data: __________    Revisat per: __________
 ```
-
-## Criteri de rebuig
-
-- `begin != 0` a la ràdio.
-- GPS silenciós amb els rails correctes (després de confirmar `LDO3` a P02).
-- Xip o flash diferents de l'especificat.
-- Port USB inestable o caigudes en càrrega repetides.
-
-## Nota per a la compra
-
-Al plec de compra, exigir explícitament:
-
-- PMU **AXP192 o AXP2101** (indicar quina, o acceptar detecció automàtica).
-- **GPS muntat i funcional** (NEO-6M/M8N/M10).
-- Pont USB-sèrie **CP210x o CH9102**.
-- OLED **muntat** (o demanar-lo a part).

@@ -7,10 +7,10 @@
 //
 // IMPORTANT: el GPS s'alimenta de LDO3 (AXP192) / ALDO4 (AXP2101).
 // Sense boardPowerInit() la UART rep ZERO bytes encara que els pins
-// siguin correctes. Es el error mes frequent d'aquesta practica.
+// siguin correctes. Es l'error més frequent d'aquesta practica.
 //
-// Posa GPS_SWEEP a 1 per fer el TEST DE RECEPCIO del lot: prova 8 pins
-// RX i diu per quin arriben bytes (util quan el GPS no respon).
+// Posa GPS_SWEEP a 1 per fer el TEST DE RECEPCIO: prova 8 pins
+// RX i diu per quin arriben bytes (útil quan el GPS no respon).
 
 #define GPS_SWEEP 0
 

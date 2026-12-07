@@ -1,6 +1,4 @@
-# Entorn de pràctiques — Curs de Microcontroladors (T-Beam v1.2)
-
-**Versió 1.2** · congelada el desembre de 2026 · **validada sobre placa real**
+# Entorn de pràctiques — 22361 Microprocessadors i Microcontroladors (T-Beam v1.2)
 
 Aquest document descriu com muntar l'entorn de VS Code + PlatformIO per al curs.
 **No és una guia teòrica**: cada passa s'ha executat i verificat en un Windows 11
@@ -9,7 +7,7 @@ estan marcades amb ⚠️.
 
 ---
 
-## 1. Versions congelades
+## 1. Versions usades en el curs
 
 | Component | Versió | Per què |
 |---|---|---|
@@ -22,23 +20,7 @@ estan marcades amb ⚠️.
 | `olikraus/U8g2` | **2.36.18** | OLED SSD1306 a `0x3C` |
 | `mcci-catena/MCCI LoRaWAN LMIC library` | **6.1.0** | LoRaWAN 1.0.3 classe A |
 
-**Regla d'or:** les versions només es toquen entre semestres i només el professorat.
-
-### Maquinari real verificat (dues unitats del laboratori)
-
-| Element | Unitat A (`S/N 5435015429`) | Unitat B (`S/N 5874105931`) |
-|---|---|---|
-| Xip | `ESP32-D0WDQ6-V3` rev3 | `ESP32-D0WDQ6-V3` rev3 |
-| Flash / PSRAM | 4 MB / 3 MB | 4 MB / 3 MB |
-| Pont USB-sèrie | CH9102 (`1A86:55D4`) | CH9102 (`1A86:55D4`) |
-| PMU | **AXP192** (`IC_TYPE 0x03`) | **AXP2101** (`IC_TYPE 0x4A`) |
-| Ràdio | SX1276 `0x12` | SX1276 `0x12` |
-| OLED (`0x3C`) | present | **absent** |
-| GPS | ❌ silenciós (avariat) | ✅ operatiu |
-
-**Conclusió:** el lot és **mixt**. Ni la PMU ni l'OLED ni el GPS es poden
-assumir: cal detecció automàtica (ja implementada) i el test de recepció
-obligatori per a cada unitat.
+**Regla d'or:** les versions són importants i sempre s'han de fer servir les indicades pel professorat en cada curs, ja quevnomés es modificaran entre semestres i només per part del professorat. No usar aquestes versions implica que **el codi es considerarà no presentat.**
 
 ---
 
@@ -46,7 +28,7 @@ obligatori per a cada unitat.
 
 - Windows 10/11, macOS 12+ o Linux (Ubuntu 22.04+/Debian 12+)
 - 8 GB lliures de disc (toolchains + caché)
-- Cable USB-C **de dades** (els de només càrrega són la causa nº1 de "no troba el port")
+- Cable USB **de dades** (els de només càrrega són la causa nº1 de "no troba el port")
 - T-Beam v1.2 + antena LoRa connectada abans d'emetre
 
 ---
@@ -73,11 +55,11 @@ New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Obre una terminal nova: `git --version` → `git version 2.56.1.windows.1`.
 
 > Alternativa amb admin: `winget install --id Git.Git -e`. Al laboratori depèn
-> de la imatge; la versió portable funciona a qualsevol aula bloquejada.
+> de la imatge; la versió portable funciona a qualsevol ordinador sense administrador.
 
 ### 3.2 VS Code + extensió
 
-Instal·lador **User Installer** (marca *Add to PATH*) i després:
+Executa la instal·lació del VS Code **User Installer** (marca *Add to PATH*) i després en acabar:
 
 ```powershell
 code --install-extension platformio.platformio-ide
@@ -95,7 +77,7 @@ $py = "$env:USERPROFILE\.platformio\penv\Scripts\python.exe"
 & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" --version   # 6.2.0
 ```
 
-Afegeix `%USERPROFILE%\.platformio\penv\Scripts` al PATH d'usuari per tenir `pio`.
+Afegeix `%USERPROFILE%\.platformio\penv\Scripts` al PATH d'usuari per tenir `pio` des de qualsevol directori.
 
 ### 3.4 Codificació de la consola
 
@@ -124,10 +106,7 @@ pio device list
 ```
 
 - `Silicon Labs CP210x` → driver CP210x (Windows 11 sovint ja el porta).
-- `USB-Enhanced-SERIAL CH9102` → driver **WCH CH343/CH9102** (és el cas de la
-  placa validada; sortia com a `COM3`).
-
-Al laboratori, preinstal·la **els dos** a la imatge.
+- `USB-Enhanced-SERIAL CH9102` → driver **WCH CH343/CH9102**.
 
 ---
 
@@ -142,7 +121,7 @@ Al laboratori, preinstal·la **els dos** a la imatge.
 | VS Code | `brew install --cask visual-studio-code` | Preferir `.deb`, **no snap** (el snap no veu els ports) |
 | udev | — | `99-platformio-udev.rules` si no apareix el port |
 
-**WSL:** no recomanat per a USB-sèrie (cal `usbipd-win`). Flashejar des de Windows.
+**WSL:** no recomanat per a USB-sèrie (cal `usbipd-win`). Per a programar millor fer-ho des de Windows.
 
 ---
 
@@ -206,7 +185,7 @@ Altres punts verificats:
 
 ---
 
-## 7. TTN (LoRaWAN comunitari)
+## 7. Resum per crear una compta a la xarxa TTN (LoRaWAN comunitari)
 
 1. Compte a `console.cloud.thethings.network` → *Create application*.
 2. *Register end device* → **manual**:
@@ -220,8 +199,8 @@ Altres punts verificats:
 `lorawan_keys.h` ho fa amb `rev = true`. L'AppKey **no** s'inverteix.
 Si l'uplink surt com `04030201` en lloc de `01020304`, tens el `rev` malament.
 
-**Ús de l'aire:** EU868 subbanda 1, duty cycle 1 %, TTN ≈ 30 s d'aire/dia →
-**un uplink cada 2–3 minuts** com a màxim a classe.
+**Ús de la banda d'emissió:** EU868 subbanda 1, duty cycle 1 %, TTN ≈ 30 s d'aire/dia →
+**un uplink cada 2–3 minuts** com a màxim per a no saturar la xarxa.
 
 ---
 
@@ -235,26 +214,9 @@ repositori no contingui claus.
 
 ## 9. GPS: estat i protocol de recepció
 
-Resultats reals de les dues unitats:
-
-| Comprovació | Unitat A (AXP192) | Unitat B (AXP2101) |
-|---|---|---|
-| Rails | `LDO2/LDO3 = 3300 mV`, `enable = 1` | `ALDO4` actiu |
-| Pins RX provats | 8 (`34, 39, 36, 15, 13, 4, 25, 35`) | 34 |
-| Bytes rebuts | **0** | ~103 B/s (NMEA) |
-| Veredicte | mòdul avariat | GPS correcte |
-
-A la unitat A el GPIO34 es llegeix alt en flotant, amb pull-up i amb pull-down
-(els GPIO 34–39 de l'ESP32 no tenen pull-down intern real), cosa compatible
-amb una línia flotant o en repòs. Amb 8 pins provats i zero bytes, **era una
-avaria d'unitat**, no del model.
-
-Implicacions per al curs:
-
-- El GPS **no es pot assumir**: hi ha unitats amb el mòdul present i silenciós.
 - Cada placa nova passa pel **test de recepció** (`docs/recepcio-plaques.md`,
   `GPS_SWEEP 1` a `src/p04_gps/main.cpp`).
-- Una unitat amb `chars = 0` i rails correctes es **rebutja** (és el cas de la A).
+- Una unitat amb `chars = 0` i rails correctes indica que hi ha qualque problema amb el GPS.
 
 Recorda que el GPS s'alimenta de **LDO3 (AXP192) / ALDO4 (AXP2101)**: sense
 `boardPowerInit()` la UART rep zero bytes encara que els pins siguin correctes.
@@ -280,17 +242,12 @@ Recorda que el GPS s'alimenta de **LDO3 (AXP192) / ALDO4 (AXP2101)**: sense
 
 ---
 
-## 11. Imatge de laboratori
+## 11. Al laboratori
 
 1. Instal·la tot amb un usuari de referència i **sense admin**.
-2. Preescalfa: `pio run -e p01_xip` … `-e p05_lorawan` (baixa toolchain i libs).
+2. Prepara l'entorn: `pio run -e p01_xip` … `-e p05_lorawan` (baixa toolchain i libs).
 3. Copia `%USERPROFILE%\.platformio` a la imatge.
 4. Driver **CP210x i CH9102** preinstal·lats.
-5. Exclusió d'antivirus sobre `%USERPROFILE%\.platformio` (requereix admin, es fa un cop).
-6. Prova-ho amb un usuari sense privilegis en un equip verge.
-
-Si no es pot instal·lar res: VS Code Portable + `PLATFORMIO_CORE_DIR` en una
-carpeta d'escriptura.
 
 ---
 
@@ -305,4 +262,3 @@ carpeta d'escriptura.
 - [ ] `p04_gps`: `chars > 0` (o constància que el lot no en té)
 - [ ] `p05_lorawan`: `EV_JOINING` (i `EV_JOINED` amb claus reals)
 - [ ] `secrets.h` no apareix a `git status`
-- [ ] CI en verd
