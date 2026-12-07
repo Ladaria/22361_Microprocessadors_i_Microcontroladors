@@ -5,10 +5,22 @@ Especialment crític amb el GPS: hi ha unitats amb el mòdul present i silenció
 
 ## Automatització (recomanat)
 
-Tot el procés es fa amb un sol comandament:
+Des de **PowerShell**:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\recepcio.ps1
+.\tools\recepcio.ps1 -Pause
+```
+
+Des de **cmd.exe** o amb **doble clic** (obre la finestra i no la tanca):
+
+```cmd
+recepcio.cmd
+```
+
+Si la política d'execució et bloqueja el `.ps1`, la forma explícita és:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\recepcio.ps1 -Pause
 ```
 
 Què fa:
@@ -19,7 +31,10 @@ Què fa:
 - Desa una fitxa a `docs/recepcio/AAAAMMDD-HHMM-<sèrie>.md`.
 - Retorna codi **0** si tot és correcte i **1** si alguna cosa falla (útil per a lots).
 
-Opcions: `-Port COM4`, `-Seconds 10`, `-NoLorawan`.
+Opcions: `-Port COM4`, `-Seconds 10`, `-NoLorawan`, `-Pause`.
+
+> `-Pause` és imprescindible si l'executeu en una finestra nova: el script acaba
+> amb `exit`, i `exit` tanca el procés encara que s'usi `-NoExit` de PowerShell.
 
 > La carpeta `docs/recepcio/` és al `.gitignore`: les fitxes són registre
 > d'inventari, no codi del curs.

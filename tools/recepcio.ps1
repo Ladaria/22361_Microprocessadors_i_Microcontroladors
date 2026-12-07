@@ -21,6 +21,9 @@
 .PARAMETER NoLorawan
     Salta la practica 5 (util si no hi ha antena connectada).
 
+.PARAMETER Pause
+    Espera un Enter abans de sortir, perque la finestra no es tanqui.
+
 .EXAMPLE
     .\tools\recepcio.ps1
 
@@ -35,7 +38,8 @@ param(
     [string]$Port,
     [int]$Seconds = 0,
     [string]$OutDir,
-    [switch]$NoLorawan
+    [switch]$NoLorawan,
+    [switch]$Pause
 )
 
 $ErrorActionPreference = 'Continue'
@@ -324,5 +328,10 @@ Set-Content -Path $fitxaPath -Value $lines -Encoding UTF8
 Write-Host ''
 Write-Host "=== RESULTAT: $global ($okCount OK, $failCount amb problemes) ===" -ForegroundColor Cyan
 Write-Host "Fitxa desada a: $fitxaPath"
+
+if ($Pause) {
+    Write-Host ''
+    [void](Read-Host 'Prem Enter per tancar')
+}
 
 if ($failCount -gt 0) { exit 1 } else { exit 0 }
